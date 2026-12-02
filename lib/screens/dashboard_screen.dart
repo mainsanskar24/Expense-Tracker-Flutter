@@ -75,6 +75,36 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 20),
+            const Text(
+              'Recent Transactions',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.restaurant),
+                title: const Text("Lunch"),
+                subtitle: const Text("Food"),
+                trailing: const Text("-₹150", style: TextStyle(color:Colors.red)),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.work),
+                title: const Text("Salary"),
+                subtitle: const Text("Income"),
+                trailing: const Text("+₹5,000", style: TextStyle(color:Colors.green)),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.wallet_travel),
+                title: const Text("Metro pass"),
+                subtitle: const Text("Travelling"),
+                trailing: const Text("-₹550", style: TextStyle(color:Colors.red)),
+              ),
+            ),
           ],
         ),
       ),
