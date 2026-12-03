@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/transactions_screen.dart';
 
 void main(){
   runApp(const MyApp());
@@ -13,7 +14,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: "Expense Tracker",
-      home: const DashboardScreen(),
+      //home: const DashboardScreen(),
+      home: const TransactionsScreen(),
     );
   }
 }
