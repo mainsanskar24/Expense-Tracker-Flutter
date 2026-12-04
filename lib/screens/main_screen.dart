@@ -1,3 +1,4 @@
+import 'package:expense_tracker/screens/statistics_screen.dart';
 import 'package:flutter/material.dart';
 import 'dashboard_screen.dart';
 import 'transactions_screen.dart';
@@ -16,7 +17,7 @@ class _MainScreenState extends State<MainScreen>{
     const DashboardScreen(),
     const TransactionsScreen(),
     const BudgetScreen(),
-    const Center(child: Text('Statistics coming soon')),
+    const StatisticsScreen(),
   ];//final List<Widget> screens = [...] is a list of the four screens, in the same order as the buttons
 
   @override
