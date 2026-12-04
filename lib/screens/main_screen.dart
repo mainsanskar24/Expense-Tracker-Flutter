@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dashboard_screen.dart';
 import 'transactions_screen.dart';
+import 'budget_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -14,7 +15,7 @@ class _MainScreenState extends State<MainScreen>{
   final List<Widget> screens = [
     const DashboardScreen(),
     const TransactionsScreen(),
-    const Center(child: Text('Budgets coming soon')),
+    const BudgetScreen(),
     const Center(child: Text('Statistics coming soon')),
   ];//final List<Widget> screens = [...] is a list of the four screens, in the same order as the buttons
 
