@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'register_screen.dart';
+import 'main_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -38,7 +39,11 @@ class LoginScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height :24),
-            ElevatedButton(onPressed: () {},
+            ElevatedButton(onPressed: () {
+              Navigator.pushReplacement(
+                context,
+              MaterialPageRoute(builder: (context) => const MainScreen()));
+            },
                 child: const Text ('Login'),
             ),
             /*ElevatedButton is a raised button, and TextButton is a flat text-only one.
