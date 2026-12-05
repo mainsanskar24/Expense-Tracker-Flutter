@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -46,7 +47,16 @@ class LoginScreen extends StatelessWidget {
             It means "do nothing when tapped". It has to be there, because a button with no onPressed shows as greyed out and disabled.
             Today the buttons look right but do nothing. In the next step we'll make them navigate.*/
             TextButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute (builder: (context) => const RegisterScreen()),//MaterialPageRoute is the standard slide-in animation for the new screen.
+                );
+              },//builder: (context) => const RegisterScreen() is a small function that says what screen to build. The => is a short way to write a function that returns one value. It's the same as (context) { return const RegisterScreen(); }.
+              /*Flutter keeps screens in a stack, like a pile of papers.
+              Navigator.push puts a new screen on top of the pile,
+              and Navigator.pop removes the top one, which reveals the screen underneath
+              context is a value Flutter hands to build (you've seen BuildContext context in every screen). It tells Navigator where in the app you are. You just pass it along.*/
               child: const Text("Don't have an account? Register"),
             ),
           ],
