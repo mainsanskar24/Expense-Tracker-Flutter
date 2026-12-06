@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return Scaffold(
+      appBar: AppBar(title: const Text ('Profile')),
+      body: ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          const Center(
+            child: CircleAvatar(
+              radius: 40,
+              child: Icon(Icons.person, size: 40),
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Center(
+            child: Text(
+              'Sanskar',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Card(
+            child: ListTile(
+              leading: Icon(Icons.email),
+              title:Text('Email'),
+              subtitle: Text ('sanskar@gmail.com'),
+            ),
+          ),
+          const Card(
+            child: ListTile(
+              leading: Icon(Icons.info),
+              title: Text('App Version'),
+              subtitle: Text('1.0.0,')
+            ),
+          ),
+        ],
+      )
+    );
+  }
+}
