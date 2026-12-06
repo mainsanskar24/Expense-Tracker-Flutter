@@ -59,9 +59,11 @@ class ProfileScreen extends StatelessWidget {
                             Navigator.pushAndRemoveUntil(
                               context,
                               MaterialPageRoute(builder: (context) => const LoginScreen()),
-                                (route) => false,
+                                (route) => false,//true, nothing was removed, so the stack was:[Main, Profile, Dialog, Login]
                             );
                       },
+                        /*The dialog is a layer on the stack too, so pressing back from Login peeled off one layer and showed the
+                        "Are you sure?" dialog again. With false, every layer was removed and only [Login] was left, which is why the app exited*/
                         child: const Text('Logout'),
                       ),
                     ],
