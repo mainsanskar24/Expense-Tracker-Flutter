@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'login_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -35,9 +36,40 @@ class ProfileScreen extends StatelessWidget {
             child: ListTile(
               leading: Icon(Icons.info),
               title: Text('App Version'),
-              subtitle: Text('1.0.0,')
+              subtitle: Text('1.0.0'),
             ),
           ),
+          const SizedBox(height: 24),
+          ElevatedButton(
+            onPressed: (){
+              showDialog(
+                context: context,
+                builder: (dialogContext) => AlertDialog(
+                  title: const Text('Logout'),
+                  content: const Text("Are you sure you want to logout?"),
+                  actions:[
+                      TextButton(
+                        onPressed: (){
+                          Navigator.pop(dialogContext);
+                        },
+                        child: const Text('Cancel'),
+                      ),
+                      TextButton(
+                          onPressed: (){
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(builder: (context) => const LoginScreen()),
+                                (route) => false,
+                            );
+                      },
+                        child: const Text('Logout'),
+                      ),
+                    ],
+                  ),
+              );
+            },
+            child: const Text("Logout"),
+          )
         ],
       )
     );
