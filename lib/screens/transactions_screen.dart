@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'add_transaction_screen.dart';
 
 class TransactionsScreen extends StatelessWidget {
   const TransactionsScreen({super.key});
@@ -94,6 +95,12 @@ class TransactionsScreen extends StatelessWidget {
           ),
         ],
       ),
+      floatingActionButton: FloatingActionButton(onPressed: (){
+        Navigator.push(context,
+        MaterialPageRoute(builder: (context) => const AddTransactionScreen()),
+        );
+      },
+      child: const Icon(Icons.add)),
     );
   }
 }
