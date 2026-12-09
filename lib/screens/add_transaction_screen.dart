@@ -17,6 +17,27 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
+          Row(
+            children: [
+              ChoiceChip(label: const Text("Expense"),
+                selected: isExpense,
+                onSelected: (bool value){
+                setState(() {
+                  isExpense = true;
+                                });
+                },
+              ),
+              const SizedBox(width: 12),
+              ChoiceChip(label: const Text("Income"),
+                  selected: !isExpense,
+              onSelected: (bool value){
+                setState(() {
+                                  isExpense = false;
+                                });
+              }),
+            ],
+          ),
+          const SizedBox(height: 16),
           const TextField(
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
