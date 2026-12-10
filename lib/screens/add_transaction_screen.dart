@@ -10,6 +10,7 @@ class AddTransactionScreen extends StatefulWidget {
 class _AddTransactionScreenState extends State<AddTransactionScreen> {
   bool isExpense = true;
   String selectedCategory = 'Food';
+  DateTime selectedDate = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +41,28 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             ],
           ),
           const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.calendar_today),
+              title: const Text ("Date"),
+              subtitle: Text(
+                '${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
+              ),
+              onTap: () async{
+                final DateTime? picked = await showDatePicker(context: context,
+                    initialDate: selectedDate,
+                    firstDate: DateTime(2020),
+                    lastDate: DateTime(2100)
+                );
+                if (picked != null){
+                  setState(() {
+                    selectedDate = picked;
+                  });
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: 24),
           const TextField(
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
