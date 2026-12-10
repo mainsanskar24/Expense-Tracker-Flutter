@@ -9,6 +9,7 @@ class AddTransactionScreen extends StatefulWidget {
 
 class _AddTransactionScreenState extends State<AddTransactionScreen> {
   bool isExpense = true;
+  String selectedCategory = 'Food';
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +25,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 onSelected: (bool value){
                 setState(() {
                   isExpense = true;
+                  String selectedCategory = 'Food';
                                 });
                 },
               ),
@@ -45,6 +47,26 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               border: OutlineInputBorder(),
             ),
           ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<String>(
+            value: selectedCategory,
+            decoration: const InputDecoration(
+              labelText: 'Category',
+                  border: OutlineInputBorder(),
+            ),
+            items: const[
+              DropdownMenuItem(value: 'Food', child: Text("Food")),
+              DropdownMenuItem(value: 'Travel', child: Text('Travel')),
+              DropdownMenuItem(value: 'Shopping', child: Text('Shopping')),
+              DropdownMenuItem(value: 'Other', child: Text('Other')),
+            ],
+            onChanged: (String? newValue){
+              setState((){
+                selectedCategory = newValue!;
+              });
+            },
+          ),
+
           const SizedBox(height: 16),
           const TextField(
             decoration: InputDecoration(
