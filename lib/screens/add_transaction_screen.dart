@@ -89,7 +89,14 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               });
             },
           ),
-
+          const SizedBox(height:16),
+          const TextField(
+            maxLines: 3,
+            decoration: InputDecoration(
+              labelText: "Description (Optional)",
+              border: OutlineInputBorder(),
+            ),
+          ),
           const SizedBox(height: 16),
           const TextField(
             decoration: InputDecoration(
