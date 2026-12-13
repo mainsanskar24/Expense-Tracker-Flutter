@@ -21,24 +21,60 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
         children: [
           Row(
             children: [
-              ChoiceChip(label: const Text("Expense"),
+              ChoiceChip(
+                label: const Text('Expense'),
                 selected: isExpense,
-                onSelected: (bool value){
-                setState(() {
-                  isExpense = true;
-                  String selectedCategory = 'Food';
-                                });
+                onSelected: (bool value) {
+                  setState(() {
+                    isExpense = true;
+                  });
                 },
               ),
               const SizedBox(width: 12),
-              ChoiceChip(label: const Text("Income"),
-                  selected: !isExpense,
-              onSelected: (bool value){
-                setState(() {
-                                  isExpense = false;
-                                });
-              }),
+              ChoiceChip(
+                label: const Text('Income'),
+                selected: !isExpense,
+                onSelected: (bool value) {
+                  setState(() {
+                    isExpense = false;
+                  });
+                },
+              ),
             ],
+          ),
+          const SizedBox(height: 16),
+          const TextField(
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: 'Amount',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 16),
+          const TextField(
+            decoration: InputDecoration(
+              labelText: 'Title',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<String>(
+            value: selectedCategory,
+            decoration: const InputDecoration(
+              labelText: 'Category',
+              border: OutlineInputBorder(),
+            ),
+            items: const[
+              DropdownMenuItem(value: 'Food', child: Text("Food")),
+              DropdownMenuItem(value: 'Travel', child: Text('Travel')),
+              DropdownMenuItem(value: 'Shopping', child: Text('Shopping')),
+              DropdownMenuItem(value: 'Other', child: Text('Other')),
+            ],
+            onChanged: (String? newValue){
+              setState((){
+                selectedCategory = newValue!;
+              });
+            },
           ),
           const SizedBox(height: 16),
           Card(
@@ -62,33 +98,6 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               },
             ),
           ),
-          const SizedBox(height: 24),
-          const TextField(
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: 'Amount',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 16),
-          DropdownButtonFormField<String>(
-            value: selectedCategory,
-            decoration: const InputDecoration(
-              labelText: 'Category',
-                  border: OutlineInputBorder(),
-            ),
-            items: const[
-              DropdownMenuItem(value: 'Food', child: Text("Food")),
-              DropdownMenuItem(value: 'Travel', child: Text('Travel')),
-              DropdownMenuItem(value: 'Shopping', child: Text('Shopping')),
-              DropdownMenuItem(value: 'Other', child: Text('Other')),
-            ],
-            onChanged: (String? newValue){
-              setState((){
-                selectedCategory = newValue!;
-              });
-            },
-          ),
           const SizedBox(height:16),
           const TextField(
             maxLines: 3,
@@ -98,12 +107,6 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          const TextField(
-            decoration: InputDecoration(
-              labelText: 'Title',
-              border: OutlineInputBorder(),
-            ),
-          ),
           const SizedBox(height: 24),
           ElevatedButton(
             onPressed: () {
